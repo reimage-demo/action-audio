@@ -4375,7 +4375,7 @@ header .social-group img { filter: invert(1); }
 #mobile-menu nav .menu-primary:is(a,button) {
   display: inline-grid; place-items: center; justify-self: center; align-self: center;
   width: fit-content; max-width: 100%; min-height: 44px; box-sizing: border-box;
-  padding: 6px 20px; margin-top: 8px; border: 0; border-radius: 3px;
+  padding: 6px 20px; margin-top: 8px; border: 0; border-radius: 999px;
   background: var(--brand-red); color: white !important; text-align: center; white-space: normal;
   overflow-wrap: anywhere; text-decoration: none !important; box-shadow: none;
 }
