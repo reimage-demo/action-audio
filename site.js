@@ -71,6 +71,11 @@ function setupMobileNavigation() {
     if (link.pathname === location.pathname) link.setAttribute("aria-current", "page");
     links.append(link);
   }
+  const estimate = links.querySelector(".mobile-estimate");
+  if (estimate) {
+    estimate.classList.add("menu-primary");
+    links.append(estimate);
+  }
   links.after(document.querySelector(".social-group").cloneNode(true));
   document.body.append(dialog);
   let scrollPosition = 0;
