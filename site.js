@@ -54,3 +54,63 @@
   show(!choice);
   // There are no optional tracking scripts. A saved acceptance does not load any.
 })();
+function setupMobileNavigation() {
+  const trigger = document.querySelector(".menu-toggle");
+  if (!trigger) return;
+  const dialog = document.createElement("dialog");
+  dialog.id = "mobile-menu";
+  dialog.setAttribute("aria-label", "Main navigation");
+  dialog.innerHTML = '<div class="mobile-menu-head"><button type="button" class="menu-close" aria-label="Close navigation"></button></div><div class="mobile-menu-scroll"><nav aria-label="Main navigation"></nav></div>';
+  const close = dialog.querySelector(".menu-close");
+  const logo = document.querySelector("header .logo");
+  const menuLogo = logo.cloneNode(true);
+  const links = dialog.querySelector("nav");
+  close.before(menuLogo);
+  for (const original of document.querySelectorAll("#navigation a")) {
+    const link = original.cloneNode(true);
+    if (link.pathname === location.pathname) link.setAttribute("aria-current", "page");
+    links.append(link);
+  }
+  links.after(document.querySelector(".social-group").cloneNode(true));
+  document.body.append(dialog);
+  let scrollPosition = 0;
+  function dismiss() {
+    if (!dialog.open) return;
+    dialog.close();
+    document.documentElement.classList.remove("menu-locked");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.focus({preventScroll:true});
+    window.scrollTo({top:scrollPosition, behavior:"instant"});
+  }
+  trigger.addEventListener("click", event => {
+    const rect = trigger.getBoundingClientRect();
+    const brand = logo.getBoundingClientRect();
+    dialog.style.setProperty("--close-x", rect.left + rect.width / 2 + "px");
+    dialog.style.setProperty("--close-y", rect.top + rect.height / 2 + "px");
+    dialog.style.setProperty("--logo-x", brand.left + "px");
+    dialog.style.setProperty("--logo-y", brand.top + "px");
+    dialog.style.setProperty("--logo-width", brand.width + "px");
+    scrollPosition = window.scrollY;
+    dialog.classList.toggle("keyboard-focus", event.detail === 0);
+    document.documentElement.classList.add("menu-locked");
+    trigger.setAttribute("aria-expanded", "true");
+    dialog.showModal();
+    close.focus({preventScroll:true});
+  });
+  close.addEventListener("click", dismiss);
+  dialog.addEventListener("cancel", event => { event.preventDefault(); dismiss(); });
+  dialog.addEventListener("click", event => { if (event.target.closest("a")) dismiss(); });
+  dialog.addEventListener("pointerdown", () => dialog.classList.remove("keyboard-focus"));
+  dialog.addEventListener("keydown", event => {
+    if (event.key !== "Tab") return;
+    dialog.classList.add("keyboard-focus");
+    const controls = Array.from(dialog.querySelectorAll("a,button"));
+    const current = controls.indexOf(document.activeElement);
+    const direction = event.shiftKey ? -1 : 1;
+    event.preventDefault();
+    controls[(current + direction + controls.length) % controls.length].focus();
+  });
+  window.addEventListener("pagehide", dismiss);
+  window.addEventListener("resize", () => { if (dialog.open && !trigger.getClientRects().length) dismiss(); });
+}
+setupMobileNavigation();
