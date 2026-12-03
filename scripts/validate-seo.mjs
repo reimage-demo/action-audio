@@ -45,7 +45,7 @@ for(const url of urls){
   assert(graph.filter(n=>n['@id']).every(n=>n['@id'].startsWith(home)),`Consistent schema origin: ${file}`);
   const stores=graph.filter(n=>n['@type']==='AutomotiveBusiness');assert.equal(stores.length,2);
   assert.equal(stores.find(s=>s.name.includes('Hartford')).address.postalCode,'06120');
-  assert(!stores.find(s=>s.name.includes('Hartford')).telephone,'Do not assign Wethersfield phone to Hartford');
+  assert.equal(stores.find(s=>s.name.includes('Hartford')).telephone,'+18607278715');
   const service=graph.find(n=>n['@type']==='Service');if(service)assert.deepEqual(service.provider.map(p=>p['@id']).sort(),stores.map(s=>s['@id']).sort());
   const visible=decode(html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]*>/g,' '));
   for(const faq of graph.filter(n=>n['@type']==='FAQPage').flatMap(n=>n.mainEntity)){assert(visible.includes(faq.name));assert(visible.includes(faq.acceptedAnswer.text));}

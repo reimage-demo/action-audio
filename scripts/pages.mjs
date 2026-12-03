@@ -31,7 +31,7 @@ const locationCards = () =>
   stores
     .map(
       (s) =>
-        `<article class="location-card"><h3>${s.name}</h3><p class="location-label">${s.detail}</p><p class="address">${s.address}<br>${s.city}</p><p class="hours">Monday–Saturday, 9am–6pm<br>Sunday closed</p><div class="location-actions"><a class="text-link" href="/book.html?store=${s.id}">Book at ${s.name}</a><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address + " " + s.city)}" target="_blank" rel="noopener noreferrer">Directions<span class="sr-only"> (opens in a new tab)</span></a></div><a class="location-detail" href="/${s.id}.html">${s.name} store information</a></article>`,
+        `<article class="location-card"><h3>${s.name}</h3><p class="location-label">${s.detail}</p><p class="address">${s.address}<br>${s.city}<br><a class="text-link" href="tel:${s.tel}">${s.phone}</a></p><p class="hours">Monday–Saturday, 9am–6pm<br>Sunday closed</p><div class="location-actions"><a class="text-link" href="/book.html?store=${s.id}">Book at ${s.name}</a><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address + " " + s.city)}" target="_blank" rel="noopener noreferrer">Directions<span class="sr-only"> (opens in a new tab)</span></a></div><a class="location-detail" href="/${s.id}.html">${s.name} store information</a></article>`,
     )
     .join("");
 const head = (label, title, desc) =>
@@ -136,7 +136,7 @@ for (const s of stores)
         `Action Audio services<br>${s.name}, CT`,
         `${s.detail} at ${s.address}.`,
       ) +
-      `<section class="wrap location-local"><div class="form-panel"><h2>${s.name}</h2><p>${s.address}<br>${s.city}</p><p>Monday–Saturday: 9am–6pm<br>Sunday: Closed<br><small>Holiday hours may vary.</small></p><a class="button" href="/book.html?store=${s.id}">Book at ${s.name} </a><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address + " " + s.city)}">Get directions</a></div><div><h2>Services at this store</h2><p>All services are available at both Hartford and Wethersfield.</p><ul class="check-list">${serviceContent
+      `<section class="wrap location-local"><div class="form-panel"><h2>${s.name}</h2><p>${s.address}<br>${s.city}<br><a class="text-link" href="tel:${s.tel}">${s.phone}</a></p><p>Monday–Saturday: 9am–6pm<br>Sunday: Closed<br><small>Holiday hours may vary.</small></p><a class="button" href="/book.html?store=${s.id}">Book at ${s.name} </a><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address + " " + s.city)}">Get directions</a></div><div><h2>Services at this store</h2><p>All services are available at both Hartford and Wethersfield.</p><ul class="check-list">${serviceContent
         .map((s) => `<li><a href="/${s.id}.html">${s.name}</a></li>`)
         .join("")}</ul></div></section>` +
       `<section class="wrap service-guide"><h2>${locationGuides[s.id].heading}</h2><p>${locationGuides[s.id].text}</p><a class="text-link" href="/estimate.html?store=${s.id}">Request a ${s.name} service estimate</a></section>` +
