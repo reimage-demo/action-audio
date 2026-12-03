@@ -3996,7 +3996,7 @@ footer{background:var(--brand-blue);color:#fff;border-top:5px solid var(--brand-
 .legal-prose li+li{margin-top:12px}
 .legal-prose .legal-date{color:#626975;font-size:14px;margin-top:0}
 .legal-prose [id]{scroll-margin-top:120px}
-.floating-call{position:fixed;right:24px;bottom:24px;z-index:45;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 18px;background:#C92336;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:6px;box-shadow:0 4px 20px #091a3026;text-decoration:none;font-size:14px;font-weight:600}
+.floating-call{position:fixed;right:24px;bottom:24px;z-index:45;display:none;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 18px;background:#C92336;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:6px;box-shadow:0 4px 20px #091a3026;text-decoration:none;font-size:14px;font-weight:600}
 .floating-call:hover{background:#a71a2b;color:#fff}
 .cookie-notice{position:fixed;left:50%;top:auto;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;width:min(840px,calc(100% - 48px));padding:28px 32px;display:grid;grid-template-columns:minmax(0,1fr) 210px;column-gap:32px;align-items:start;background:#fff;color:#18293d;border:1px solid #d4dce6;border-top:3px solid #12345B;border-radius:6px;box-shadow:0 8px 40px #091a3026;max-height:calc(100dvh - 32px);overflow:auto}
 .cookie-notice[hidden]{display:none}
@@ -4009,7 +4009,7 @@ footer{background:var(--brand-blue);color:#fff;border-top:5px solid var(--brand-
 .floating-call:focus-visible,.cookie-notice a:focus-visible,.cookie-actions button:focus-visible,.legal-links button:focus-visible{outline:3px solid #1370e6;outline-offset:4px}
 @media(max-width:760px){
  .footer-bottom .legal-links{margin-left:0;gap:8px 20px}
- .floating-call{right:16px;bottom:16px;padding:11px 15px}
+ .floating-call{display:inline-flex;right:16px;bottom:16px;padding:11px 15px}
  .cookie-notice{width:calc(100% - 24px);bottom:max(12px,env(safe-area-inset-bottom));padding:18px;grid-template-columns:1fr}
  .cookie-actions{grid-column:1;grid-row:auto;margin-top:18px}
  .legal-prose{padding-bottom:56px}
