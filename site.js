@@ -76,7 +76,6 @@ function setupMobileNavigation() {
     estimate.classList.add("menu-primary");
     links.append(estimate);
   }
-  links.after(document.querySelector(".social-group").cloneNode(true));
   document.body.append(dialog);
   let scrollPosition = 0;
   function dismiss() {
