@@ -14,8 +14,8 @@ export const stores = [
     name: "Hartford",
     address: "2814 Main St",
     city: "Hartford, CT 06120",
-    phone: null,
-    tel: null,
+    phone: "(860) 727-8715",
+    tel: "8607278715",
     detail: "All vehicle services",
   },
 ];
