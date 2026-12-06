@@ -58,6 +58,24 @@ function setupMobileNavigation() {
   const trigger = document.querySelector(".menu-toggle");
   if (!trigger) return;
   const dialog = document.createElement("dialog");
+  // Row-top coordinates in CSS pixels, measured from the visible viewport.
+  const rowPositions = [[667, 60], [750, 99], [812, 140], [844, 163], [932, 230]];
+  function alignFirstMenuRow() {
+    if (!dialog.open) return;
+    const area = dialog.querySelector('.mobile-menu-scroll');
+    const height = dialog.getBoundingClientRect().height;
+    let top = rowPositions[0][1];
+    for (let i = 1; i < rowPositions.length; i++) {
+      const [low, start] = rowPositions[i - 1];
+      const [high, end] = rowPositions[i];
+      const fraction = Math.max(0, Math.min(1, (height - low) / (high - low)));
+      top += fraction * (end - start);
+    }
+    const space = Math.max(0, top - area.getBoundingClientRect().top);
+    area.style.setProperty('--menu-leading-space', space + 'px');
+  }
+  const rowObserver = new ResizeObserver(alignFirstMenuRow);
+  rowObserver.observe(dialog);
   dialog.id = "mobile-menu";
   dialog.setAttribute("aria-label", "Main navigation");
   dialog.innerHTML = '<div class="mobile-menu-head"><button type="button" class="menu-close" aria-label="Close navigation"></button></div><div class="mobile-menu-scroll"><nav aria-label="Main navigation"></nav></div>';
@@ -100,6 +118,9 @@ function setupMobileNavigation() {
     document.documentElement.classList.add("menu-locked");
     trigger.setAttribute("aria-expanded", "true");
     dialog.showModal();
+    alignFirstMenuRow();
+    rowObserver.observe(dialog.querySelector('.mobile-menu-scroll'), {box: 'border-box'});
+    dialog.querySelector('.mobile-menu-scroll').scrollTop = 0;
     close.focus({preventScroll:true});
   });
   close.addEventListener("click", dismiss);
