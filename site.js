@@ -76,6 +76,7 @@ function setupMobileNavigation() {
     estimate.classList.add("menu-primary");
     links.append(estimate);
   }
+  dialog.querySelector(".mobile-menu-scroll").insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
   document.body.append(dialog);
   let scrollPosition = 0;
   function dismiss() {
