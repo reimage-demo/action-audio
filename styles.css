@@ -4523,7 +4523,7 @@ header .social-group img { filter: invert(1); }
   display: block;
   flex: 0 0 var(--menu-leading-space, 0px);
 }
-header .social-group img { width: 15.2px; height: 15.2px; }
+header .social-group img { width: 19px; height: 19px; }
 #mobile-menu[open] .social-group img { width: 25.6px; height: 25.6px; }
 #mobile-menu[open] .menu-close, #mobile-menu[open] .menu-close:is(:hover, :active, :focus, :focus-visible) {
   appearance: none;
