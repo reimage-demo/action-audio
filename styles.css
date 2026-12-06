@@ -4535,3 +4535,14 @@ header .social-group img { width: 19px; height: 19px; }
 }
 #mobile-menu[open] .menu-close:focus-visible { color: white; }
 #mobile-menu[open] .menu-close:focus-visible::before, #mobile-menu[open] .menu-close:focus-visible::after { height: 3px; }
+
+/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+@media (min-width: 1061px) and (hover: hover) and (pointer: fine) {
+  :is(header .nav nav a, header .track-link):hover:not(:focus-visible) {
+    color: color-mix(in srgb, var(--brand-red, #c92336) 35%, white) !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
