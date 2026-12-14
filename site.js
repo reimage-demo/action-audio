@@ -58,24 +58,6 @@ function setupMobileNavigation() {
   const trigger = document.querySelector(".menu-toggle");
   if (!trigger) return;
   const dialog = document.createElement("dialog");
-  // Row-top coordinates in CSS pixels, measured from the visible viewport.
-  const rowPositions = [[667, 60], [750, 99], [812, 140], [844, 163], [932, 230]];
-  function alignFirstMenuRow() {
-    if (!dialog.open) return;
-    const area = dialog.querySelector('.mobile-menu-scroll');
-    const height = dialog.getBoundingClientRect().height;
-    let top = rowPositions[0][1];
-    for (let i = 1; i < rowPositions.length; i++) {
-      const [low, start] = rowPositions[i - 1];
-      const [high, end] = rowPositions[i];
-      const fraction = Math.max(0, Math.min(1, (height - low) / (high - low)));
-      top += fraction * (end - start);
-    }
-    const space = Math.max(0, top - area.getBoundingClientRect().top);
-    area.style.setProperty('--menu-leading-space', space + 'px');
-  }
-  const rowObserver = new ResizeObserver(alignFirstMenuRow);
-  rowObserver.observe(dialog);
   dialog.id = "mobile-menu";
   dialog.setAttribute("aria-label", "Main navigation");
   dialog.innerHTML = '<div class="mobile-menu-head"><button type="button" class="menu-close" aria-label="Close navigation"></button></div><div class="mobile-menu-scroll"><nav aria-label="Main navigation"></nav></div>';
@@ -87,7 +69,8 @@ function setupMobileNavigation() {
   for (const original of document.querySelectorAll("#navigation a")) {
     const link = original.cloneNode(true);
     if (link.pathname === location.pathname) link.setAttribute("aria-current", "page");
-    links.append(link);
+    if (link.classList.contains("nav-book")) links.prepend(link);
+    else links.append(link);
   }
   const estimate = links.querySelector(".mobile-estimate");
   if (estimate) {
@@ -118,8 +101,6 @@ function setupMobileNavigation() {
     document.documentElement.classList.add("menu-locked");
     trigger.setAttribute("aria-expanded", "true");
     dialog.showModal();
-    alignFirstMenuRow();
-    rowObserver.observe(dialog.querySelector('.mobile-menu-scroll'), {box: 'border-box'});
     dialog.querySelector('.mobile-menu-scroll').scrollTop = 0;
     close.focus({preventScroll:true});
   });
@@ -140,3 +121,49 @@ function setupMobileNavigation() {
   window.addEventListener("resize", () => { if (dialog.open && !trigger.getClientRects().length) dismiss(); });
 }
 setupMobileNavigation();
+
+function setupRemoteStarterSale() {
+  const header = document.querySelector("body > header:not(.desktop-action-bar)");
+  if (!header) return;
+
+  const price = "$349.99";
+  const dismissed = "remoteStarterHoliday2026.dismissed";
+  const banner = document.createElement("a");
+  banner.href = "/electronics.html#remote-starter-special";
+  banner.className = "starter-banner";
+  banner.innerHTML = `<strong>Remote starters · ${price}</strong><span>View special</span>`;
+  header.after(banner);
+
+  if (!document.body.classList.contains("page-index") || location.hash) return;
+  try { if (sessionStorage.getItem(dismissed)) return; } catch { /* Show without storage. */ }
+
+  const offer = document.createElement("dialog");
+  offer.className = "starter-offer";
+  offer.setAttribute("aria-labelledby", "starter-title");
+  offer.setAttribute("aria-describedby", "starter-price starter-terms");
+  offer.innerHTML = `
+    <button type="button" class="starter-close" aria-label="Close special" autofocus>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <img src="/assets/optimized/hero-remote-start-800-hq.webp" alt="" loading="lazy">
+    <div class="starter-details">
+      <div class="starter-label">Holiday sale</div>
+      <h2 id="starter-title">Remote starters</h2>
+      <div id="starter-price">${price}</div>
+      <p id="starter-terms">For most makes and models</p>
+      <a class="starter-book" href="/book.html?service=remote-starters">Book an appointment</a>
+      <a class="starter-call" href="tel:8606676330">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2-2-5Z"/></svg>
+        Call the store
+      </a>
+    </div>`;
+  document.body.append(offer);
+  offer.querySelector(".starter-book").addEventListener("click", () => offer.close());
+  offer.querySelector("button").addEventListener("click", () => offer.close());
+  offer.addEventListener("close", () => {
+    try { sessionStorage.setItem(dismissed, "1"); } catch { /* Storage is optional. */ }
+  });
+
+  offer.showModal();
+}
+setupRemoteStarterSale();

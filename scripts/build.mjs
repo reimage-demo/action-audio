@@ -13,6 +13,8 @@ for (const f of (await readdir(".")).filter(
     /\.html$/.test(f) ||
     [
       "styles.css",
+      "desktop-header-action.css",
+      "desktop-header-action.js",
       "app.js",
       "site.js",
       "config.js",
@@ -110,7 +112,7 @@ for (const file of [
 }
 // A new deployment must not reuse stale CSS or JavaScript from browser/CDN caches.
 const assetVersions = await Promise.all(
-  ["styles.css", "app.js", "site.js", "config.js"].map(async (asset) => {
+  ["styles.css", "app.js", "site.js", "config.js", "desktop-header-action.css", "desktop-header-action.js"].map(async (asset) => {
     const digest = createHash("sha256")
       .update(await readFile("dist/" + asset))
       .digest("hex")
