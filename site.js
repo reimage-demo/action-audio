@@ -126,6 +126,15 @@ function setupRemoteStarterSale() {
   const header = document.querySelector("body > header:not(.desktop-action-bar)");
   if (!header) return;
 
+  // Midnight in Connecticut at the start of December 31, 2026.
+  const endsAt = Date.parse("2026-12-31T00:00:00-05:00");
+  const template = document.getElementById("starter-special-template");
+  if (Date.now() >= endsAt) {
+    template?.remove();
+    return;
+  }
+  if (template) template.replaceWith(template.content);
+
   const price = "$349.99";
   const dismissed = "remoteStarterHoliday2026.dismissed";
   const banner = document.createElement("a");
@@ -134,7 +143,28 @@ function setupRemoteStarterSale() {
   banner.innerHTML = `<strong>Remote starters · ${price}</strong><span>View special</span>`;
   header.after(banner);
 
-  if (!document.body.classList.contains("page-index") || location.hash) return;
+  // Recheck on resume because browsers can suspend timers in inactive tabs.
+  let timer;
+  function checkExpiry() {
+    clearTimeout(timer);
+    const remaining = endsAt - Date.now();
+    if (remaining > 0) {
+      timer = setTimeout(checkExpiry, Math.min(remaining, 2_147_483_647));
+      return;
+    }
+    const popup = document.querySelector(".starter-offer");
+    popup?.close();
+    popup?.remove();
+    banner.remove();
+    document.getElementById("remote-starter-special")?.remove();
+    window.removeEventListener("pageshow", checkExpiry);
+    document.removeEventListener("visibilitychange", checkExpiry);
+  }
+  window.addEventListener("pageshow", checkExpiry);
+  document.addEventListener("visibilitychange", checkExpiry);
+  checkExpiry();
+
+  if (!banner.isConnected || !document.body.classList.contains("page-index") || location.hash) return;
   try { if (sessionStorage.getItem(dismissed)) return; } catch { /* Show without storage. */ }
 
   const offer = document.createElement("dialog");
