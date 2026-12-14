@@ -1,4 +1,4 @@
-import { validEmail } from "./estimate-email.js?v=d3340b0af68e";
+import { validEmail } from "./estimate-email.js?v=57ffd026490c";
 export const MARKETING_CONSENT_TEXT =
   "Email me Action Audio offers and service news. I can unsubscribe at any time.";
 export const MARKETING_CONSENT_VERSION = "2026-11-08";

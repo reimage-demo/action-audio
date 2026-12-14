@@ -1,5 +1,5 @@
-import { stores } from "./catalog.js?v=d3340b0af68e";
-import { serviceContent } from "./service-content.js?v=d3340b0af68e";
+import { stores } from "./catalog.js?v=57ffd026490c";
+import { serviceContent } from "./service-content.js?v=57ffd026490c";
 export const attachmentExtensions = [
   ".pdf",
   ".doc",

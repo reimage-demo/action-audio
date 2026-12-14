@@ -1,4 +1,4 @@
-import { imageManifest } from './image-manifest.js?v=d3340b0af68e';
+import { imageManifest } from './image-manifest.js?v=57ffd026490c';
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function imageMarkup(file,alt,{sizes='100vw',eager=false,className='',priority=eager?'high':'auto'}={}) {
  const image=imageManifest[file];
